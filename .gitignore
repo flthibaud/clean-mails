@@ -1,0 +1,19 @@
+# Secrets & local data
+.env
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Build outputs
+/bin/
+/tmp/
+web/dist/*
+!web/dist/.gitkeep
+web/node_modules/
+web/*.tsbuildinfo
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

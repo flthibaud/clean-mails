@@ -1,0 +1,7 @@
+packages:
+  - path: github.com/flthibaud/clean-mails/internal/server
+    include_files:
+      - dto.go
+    output_path: web/src/api/types.ts
+    frontmatter: |
+      // Source: internal/server/dto.go. Run `make gen` to regenerate.

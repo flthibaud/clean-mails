@@ -1,0 +1,30 @@
+services:
+  clean-mails:
+    build:
+      context: .
+      args:
+        VERSION: ${VERSION:-dev}
+    image: clean-mails:latest
+    ports:
+      # Published on the loopback interface only: never reachable from the LAN.
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - path: .env
+        required: true
+    environment:
+      # Forced here so a local-run value in .env cannot break the container.
+      ADDR: 0.0.0.0:3000
+      DATA_DIR: /data
+    volumes:
+      - clean-mails-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  clean-mails-data:

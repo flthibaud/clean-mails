@@ -1,0 +1,17 @@
+# Hot reload of the Go server for `make dev`.
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  cmd = "go build -o ./tmp/clean-mails ./cmd/clean-mails"
+  entrypoint = ["./tmp/clean-mails"]
+  include_ext = ["go", "sql"]
+  exclude_dir = ["tmp", "data", "web/node_modules", "web/dist", "tools"]
+  delay = 300
+  stop_on_error = true
+
+[log]
+  main_only = true
+
+[misc]
+  clean_on_exit = true
